@@ -32,14 +32,19 @@ while True:
 
 
     elif command == "2":
-        manager.show_students()
+        for student in manager.show_students():
+            print(f"ID: {student.id} ; NAME: {student.name} ; SCORE: {student.score}")
         sleep(0.5)
 
 
     elif command == "3":
         try:
             search = int(input("please enter student id to find ... "))
-            manager.search_student(search)
+            student = manager.search_student(search)
+            if student is None:
+                print("student not find !!! ")
+            else:
+                print(f"student is find \n ID: {student.id} ; NAME: {student.name} ; SCORE: {student.score} ")
             sleep(0.5)
         except ValueError as error:
             print(error)
@@ -48,14 +53,15 @@ while True:
     elif command == "4":
         try:
             search = int(input("please enter student id to delete... "))
-            manager.delete_student(search)
+            if not manager.delete_student(search):
+                print("student is not exict for delete !!! ")
             manager.save_to_json()
             sleep(0.5)
         except ValueError as error:
             print(error)
 
 
-    elif command == "7":
+    elif command == "5":
         break
 
 

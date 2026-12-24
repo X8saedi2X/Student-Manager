@@ -16,28 +16,20 @@ class StudentManager:
         self.students.append(new_student)
 
     def show_students(self):
-        for student in self.students:
-            print(f"ID: {student.id} ; NAME: {student.name} ; SCORE: {student.score}")
+        return self.students.copy()
 
     def search_student(self,id):
-        find = False
         for student in self.students:
             if student.id == id:
-                print(f"student is find \n ID: {student.id} ; NAME: {student.name} ; SCORE: {student.score} ")
-                find = True 
-                break
-        if not find:
-            print("student not find !!! ")
+                return student
+        return None
 
     def delete_student(self,id):
-        find = False
-        for student in self.students:
-            if student.id == id:
-                self.students.remove(student)
-                find = True
-                break
-        if not find:
-            print("student is not exict for delete !!! ")
+        student = self.search_student(id)
+        if student is None:
+            return False
+        self.students.remove(student)
+        return True
 
     def load_from_json(self):
         try:
