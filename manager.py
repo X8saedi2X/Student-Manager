@@ -1,17 +1,16 @@
+from itertools import chain
+
 from student import Student
-import json
 
 
 class StudentManager:
-    def __init__(self):
-        self.students = []
+    def __init__(self, students=(), *, reserved_ids=()):
+        self.students = list(students)
+        self.reserved_ids = tuple(reserved_ids)
 
     def add_student(self,name,score):
-        if self.students:
-            new_id = max(student.id for student in self.students) + 1
-        else:
-            new_id = 1
-
+        current_ids = (student.id for student in self.students)
+        new_id = max(chain(current_ids, self.reserved_ids), default=0) + 1
         new_student = Student(new_id, name, score)
         self.students.append(new_student)
 
@@ -30,30 +29,3 @@ class StudentManager:
             return False
         self.students.remove(student)
         return True
-
-    def load_from_json(self):
-        try:
-            with open("students.json", "r") as file:
-                data = json.load(file)
-
-            for item in data:
-                student = Student.from_dict(item)
-                self.students.append(student)
-        except FileNotFoundError:
-            self.students = []
-
-    def save_to_json(self):
-        data =[]
-        for student in self.students:
-            data.append(student.to_dict())
-
-        with open("students.json" , "w") as file:
-            json.dump(data , file)
-
-
-
-
-
-
-
-
